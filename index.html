@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitTransform | Ultimate GitHub Profile README Designer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Marked.js for Live Preview Markdown Compilation -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <!-- Background Glow FX -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-brands fa-github-alt"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Git<span>Transform</span></h1>
+          <p>The Ultimate GitHub Profile Designer</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="app-workspace">
+      
+      <!-- Left Panel: The Input Form (Settings & Details) -->
+      <section class="panel-left card glass">
+        <div class="panel-header">
+          <h2><i class="fa-solid fa-sliders"></i> Design Panel</h2>
+          <p>Customize your personal developer brand details</p>
+        </div>
+        
+        <div class="form-navigation">
+          <button class="nav-btn active" data-section="section-profile"><i class="fa-regular fa-user"></i> Profile</button>
+          <button class="nav-btn" data-section="section-tech"><i class="fa-solid fa-laptop-code"></i> Tech Stack</button>
+          <button class="nav-btn" data-section="section-social"><i class="fa-solid fa-share-nodes"></i> Socials</button>
+          <button class="nav-btn" data-section="section-widgets"><i class="fa-solid fa-chart-simple"></i> Widgets</button>
+        </div>
+
+        <div class="form-scroll-container">
+          
+          <!-- SECTION: Profile Info -->
+          <div class="form-section active" id="section-profile">
+            <h3 class="section-title">Personal Branding</h3>
+            
+            <div class="input-group">
+              <label for="prof-name">Your Full Name</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-id-card input-icon"></i>
+                <input type="text" id="prof-name" placeholder="John Doe" value="">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="prof-role">Primary Role / Title</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-briefcase input-icon"></i>
+                <input type="text" id="prof-role" placeholder="Full Stack Developer" value="Frontend Developer">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="prof-tagline">Dynamic Tagline / Motto</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-quote-left input-icon"></i>
+                <input type="text" id="prof-tagline" placeholder="Building the web one component at a time" value="Passionate about UI/UX and crafting responsive web experiences.">
+              </div>
+            </div>
+
+            <div class="grid-2-cols">
+              <div class="input-group">
+                <label for="prof-experience">Years of Experience</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-calendar-days input-icon"></i>
+                  <input type="number" id="prof-experience" placeholder="3" value="3" min="0" max="50">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="prof-emoji">Wave Emojis / Greetings</label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-face-smile input-icon"></i>
+                  <input type="text" id="prof-emoji" placeholder="👋 🚀 ✨" value="👋 🚀">
+                </div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="prof-about">Bio / Description (About Me)</label>
+              <textarea id="prof-about" rows="4" placeholder="Brief paragraph highlighting your passion, expertise, and what drives you to create amazing things..."></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Fun Facts / Highlights</label>
+              <div class="bullet-inputs" id="bullet-container">
+                <div class="bullet-item">
+                  <input type="text" class="bullet-input" placeholder="🔍 Learning Rust and WASM" value="💻 I’m currently working on building accessible design systems">
+                  <button class="remove-bullet-btn"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+                <div class="bullet-item">
+                  <input type="text" class="bullet-input" placeholder="🌱 Passionate about OSS" value="📚 I’m currently learning Next.js and advanced animations">
+                  <button class="remove-bullet-btn"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+                <div class="bullet-item">
+                  <input type="text" class="bullet-input" placeholder="☕ Fuelled by coffee" value="💬 Ask me about UI design principles and CSS hacks">
+                  <button class="remove-bullet-btn"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+              </div>
+              <button class="add-bullet-btn btn-secondary mt-1" id="add-bullet-btn"><i class="fa-solid fa-plus"></i> Add Highlight</button>
+            </div>
+          </div>
+
+          <!-- SECTION: Tech Stack -->
+          <div class="form-section" id="section-tech">
+            <div class="section-header-row">
+              <h3 class="section-title">Technologies & Stack Badges</h3>
+              <button class="select-all-btn" id="clear-tech-btn">Clear All</button>
+            </div>
+            <p class="section-desc">Select the technologies in your stack. Click categories to jump, search below, or simply click to add!</p>
+
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="tech-search" placeholder="Search tech stack (e.g. React, Docker, Python)...">
+            </div>
+
+            <div class="tech-category-pills">
+              <button class="cat-pill active" data-cat="all">All</button>
+              <button class="cat-pill" data-cat="frontend">Frontend</button>
+              <button class="cat-pill" data-cat="backend">Backend</button>
+              <button class="cat-pill" data-cat="database">Database/Cloud</button>
+              <button class="cat-pill" data-cat="tools">Tools/Other</button>
+            </div>
+
+            <div class="tech-grid" id="tech-selector-grid">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <!-- SECTION: Social Media Links -->
+          <div class="form-section" id="section-social">
+            <h3 class="section-title">Connect & Social Media Stats</h3>
+            <p class="section-desc">Add links to your public platforms. Badges will display subscriber/follower stats dynamically!</p>
+
+            <div class="social-input-row">
+              <div class="social-brand linkedin">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+              </div>
+              <div class="inputs">
+                <input type="text" id="social-linkedin-url" placeholder="linkedin.com/in/yourname" value="">
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <div class="social-brand github">
+                <i class="fa-brands fa-github"></i> Portfolio
+              </div>
+              <div class="inputs">
+                <input type="text" id="social-portfolio-url" placeholder="yourportfolio.dev" value="">
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <div class="social-brand youtube">
+                <i class="fa-brands fa-youtube"></i> YouTube
+              </div>
+              <div class="inputs-grid">
+                <input type="text" id="social-youtube-url" placeholder="@yourchannel" value="">
+                <input type="text" id="social-youtube-count" placeholder="Subscribers (e.g. 5K)" value="">
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <div class="social-brand medium">
+                <i class="fa-brands fa-medium"></i> Medium
+              </div>
+              <div class="inputs-grid">
+                <input type="text" id="social-medium-url" placeholder="@yourprofile" value="">
+                <input type="text" id="social-medium-count" placeholder="Followers (e.g. 800)" value="">
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <div class="social-brand instagram">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </div>
+              <div class="inputs-grid">
+                <input type="text" id="social-instagram-url" placeholder="instagram/handle" value="">
+                <input type="text" id="social-instagram-count" placeholder="Followers (e.g. 25K)" value="">
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION: Widgets & Themes -->
+          <div class="form-section" id="section-widgets">
+            <h3 class="section-title">GitHub Integrations & Themes</h3>
+            
+            <div class="input-group highlight-input">
+              <label for="gh-username">GitHub Username <span class="required">*</span></label>
+              <div class="input-wrapper" style="display: flex; gap: 10px;">
+                <div style="position: relative; flex-grow: 1;">
+                  <i class="fa-brands fa-github-alt input-icon"></i>
+                  <input type="text" id="gh-username" placeholder="yourusername" value="">
+                </div>
+                <button id="auto-fill-btn" class="primary-btn" style="white-space: nowrap; padding: 0 15px; margin-top: 0; display: flex; align-items: center; gap: 8px; font-size: 0.9rem;">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fill
+                </button>
+              </div>
+              <p class="input-tip">Critical for generating valid links to your stats, streak cards, and repositories!</p>
+            </div>
+
+            <div class="widget-toggles">
+              <h4 class="sub-title">Animations & Effects</h4>
+              
+              <div class="theme-selection mt-1 mb-2">
+                <span class="toggle-name" style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Greeting Animation</span>
+                <div class="theme-grid-selector greeting-grid-selector" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                  <div class="theme-item active" data-greeting="wave">
+                    <span style="font-size: 1.2rem;">👋</span>
+                    <span class="theme-label">Waving</span>
+                  </div>
+                  <div class="theme-item" data-greeting="rocket">
+                    <span style="font-size: 1.2rem;">🚀</span>
+                    <span class="theme-label">Rocket</span>
+                  </div>
+                  <div class="theme-item" data-greeting="cat">
+                    <span style="font-size: 1.2rem;">🐱</span>
+                    <span class="theme-label">Bongo Cat</span>
+                  </div>
+                  <div class="theme-item" data-greeting="robot">
+                    <span style="font-size: 1.2rem;">🤖</span>
+                    <span class="theme-label">Robot</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">GitHub Contribution Snake Graph</span>
+                  <span class="toggle-desc">Animated snake eating your contribution graph</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-snake">
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">Latest Blog Posts / YouTube Videos</span>
+                  <span class="toggle-desc">Auto-fetch your latest content via GitHub Action</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-posts">
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="input-group mt-2" style="margin-bottom: 0;">
+                <label for="widget-pinned" style="font-size: 0.85rem;">Featured Repositories</label>
+                <div class="input-wrapper" style="margin-top: 0.2rem;">
+                  <i class="fa-solid fa-thumbtack input-icon"></i>
+                  <input type="text" id="widget-pinned" placeholder="repo1, repo2" value="">
+                </div>
+                <p class="input-tip" style="margin-bottom: 0;">Comma-separated list of repository names to pin.</p>
+              </div>
+
+              <h4 class="sub-title mt-2">Include Profile Components</h4>
+              
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">Animated Typing SVG Header</span>
+                  <span class="toggle-desc">Typing SVG that loops your role and sub-taglines</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-typing" checked>
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">Komarev Profile Visitor Counter</span>
+                  <span class="toggle-desc">Display how many people have viewed your profile README</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-visitor" checked>
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">GitHub Stats Card</span>
+                  <span class="toggle-desc">Display Stars, Commits, PRs, and overall grade</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-stats" checked>
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">GitHub Streak Stats</span>
+                  <span class="toggle-desc">Show your continuous coding streaks and total contributions</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-streak" checked>
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">Top Languages Card</span>
+                  <span class="toggle-desc">Show languages used in public repositories</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-langs" checked>
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-name">GitHub Achievements Trophies</span>
+                  <span class="toggle-desc">Display trophies representing your GitHub achievements</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="widget-trophies" checked>
+                  <span class="slider rounded"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Theme Customization -->
+            <div class="theme-selection mt-2">
+              <h4 class="sub-title">Card Widgets Theme</h4>
+              <div class="theme-grid-selector">
+                <div class="theme-item active" data-theme="tokyonight">
+                  <span class="theme-swatch tokyonight"></span>
+                  <span class="theme-label">Tokyo Night</span>
+                </div>
+                <div class="theme-item" data-theme="radical">
+                  <span class="theme-swatch radical"></span>
+                  <span class="theme-label">Radical</span>
+                </div>
+                <div class="theme-item" data-theme="dracula">
+                  <span class="theme-swatch dracula"></span>
+                  <span class="theme-label">Dracula</span>
+                </div>
+                <div class="theme-item" data-theme="onedark">
+                  <span class="theme-swatch onedark"></span>
+                  <span class="theme-label">One Dark</span>
+                </div>
+                <div class="theme-item" data-theme="dark">
+                  <span class="theme-swatch dark"></span>
+                  <span class="theme-label">GitHub Dark</span>
+                </div>
+                <div class="theme-item" data-theme="merko">
+                  <span class="theme-swatch merko"></span>
+                  <span class="theme-label">Merko</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trophy Theme Selection -->
+            <div class="theme-selection mt-2">
+              <h4 class="sub-title">Trophy Widgets Theme</h4>
+              <div class="theme-grid-selector trophy-theme-grid">
+                <div class="theme-item active" data-trophy-theme="darkhub">
+                  <span class="theme-swatch darkhub"></span>
+                  <span class="theme-label">Darkhub</span>
+                </div>
+                <div class="theme-item" data-trophy-theme="onedark">
+                  <span class="theme-swatch onedark"></span>
+                  <span class="theme-label">One Dark</span>
+                </div>
+                <div class="theme-item" data-trophy-theme="radical">
+                  <span class="theme-swatch radical"></span>
+                  <span class="theme-label">Radical</span>
+                </div>
+                <div class="theme-item" data-trophy-theme="flat">
+                  <span class="theme-swatch flat"></span>
+                  <span class="theme-label">Flat</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- Right Panel: The Output & Preview (Live README View & Export) -->
+      <section class="panel-right card glass">
+        <div class="panel-header-tabs">
+          <div class="tab-header">
+            <button class="view-tab-btn active" data-tab="tab-preview">
+              <i class="fa-regular fa-eye"></i> Live GitHub Preview
+            </button>
+            <button class="view-tab-btn" data-tab="tab-code">
+              <i class="fa-solid fa-code"></i> Export README.md
+            </button>
+            <button class="view-tab-btn" data-tab="tab-guide">
+              <i class="fa-solid fa-circle-question"></i> Step-by-Step Guide
+            </button>
+            <button class="view-tab-btn" data-tab="tab-workflows" id="btn-tab-workflows" style="display: none;">
+              <i class="fa-solid fa-file-code"></i> Workflow Files
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-content-container">
+          
+          <!-- TAB: Live GitHub Preview -->
+          <div class="tab-pane active" id="tab-preview">
+            <div class="github-chrome-frame">
+              <div class="chrome-header">
+                <div class="chrome-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <div class="chrome-address-bar">
+                  <i class="fa-solid fa-lock"></i> github.com/<span id="preview-url-username">yourusername</span>
+                </div>
+                <div class="chrome-user-icon">
+                  <i class="fa-solid fa-circle-user"></i>
+                </div>
+              </div>
+              
+              <div class="github-profile-layout">
+                <!-- Left column of GitHub (avatar, stats list, etc.) -->
+                <div class="github-side-column">
+                  <div class="gh-avatar">
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+                  <div class="gh-user-details">
+                    <h3 class="gh-name" id="gh-display-name">Your Name</h3>
+                    <p class="gh-username" id="gh-display-username">yourusername</p>
+                    <button class="gh-follow-btn">Edit Profile</button>
+                    <div class="gh-meta">
+                      <p><i class="fa-regular fa-envelope"></i> &nbsp;Your email will show here</p>
+                      <p><i class="fa-solid fa-link"></i> &nbsp;<span id="gh-display-portfolio">yourwebsite.dev</span></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Main column where the README will live -->
+                <div class="github-main-column">
+                  <div class="gh-tab-nav">
+                    <span class="gh-nav-item"><i class="fa-regular fa-book-open"></i> Overview</span>
+                    <span class="gh-nav-item active"><i class="fa-solid fa-book"></i> Repositories <span class="badge">12</span></span>
+                    <span class="gh-nav-item"><i class="fa-solid fa-cube"></i> Projects</span>
+                    <span class="gh-nav-item"><i class="fa-regular fa-star"></i> Stars</span>
+                  </div>
+
+                  <div class="readme-card">
+                    <div class="readme-card-header">
+                      <i class="fa-solid fa-book-open"></i>
+                      <span id="readme-file-title">yourusername / README.md</span>
+                      <div class="edit-pill">Special Repository</div>
+                    </div>
+                    
+                    <div class="readme-body markdown-body" id="preview-markdown-content">
+                      <!-- Rendered Markdown HTML goes here -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Export & Markdown -->
+          <div class="tab-pane" id="tab-code">
+            <div class="export-header-row">
+              <h3><i class="fa-solid fa-square-poll-horizontal"></i> Generated Markdown Code</h3>
+              <div class="export-actions">
+                <button class="btn-primary" id="copy-markdown-btn"><i class="fa-regular fa-copy"></i> Copy to Clipboard</button>
+                <button class="btn-success" id="download-markdown-btn"><i class="fa-solid fa-download"></i> Download README.md</button>
+              </div>
+            </div>
+
+            <div class="code-terminal">
+              <div class="terminal-bar">
+                <span class="term-title">README.md &mdash; Markdown Output</span>
+                <span class="file-size-badge" id="markdown-size">0 KB</span>
+              </div>
+              <pre><code id="raw-markdown-code" class="language-markdown"># Code will load here...</code></pre>
+            </div>
+            
+            <div class="pro-tip-box glass">
+              <div class="tip-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div class="tip-content">
+                <h4>Pro Tip: How to Use This File</h4>
+                <p>Click <strong>Copy to Clipboard</strong> or <strong>Download README.md</strong>. Then follow the steps in the <strong>Step-by-Step Guide</strong> tab next to this page to set up your GitHub repository in less than 30 seconds!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Step-by-Step Guide -->
+          <div class="tab-pane" id="tab-guide">
+            <h3 class="guide-title">How to Transform Your GitHub Profile in 30 Seconds</h3>
+            <p class="guide-subtitle">Follow these quick steps to apply the generated profile page directly to your GitHub account.</p>
+
+            <div class="guide-timeline">
+              <div class="timeline-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <h4>Create the Special Repository</h4>
+                  <p>Open <a href="https://github.com/new" target="_blank" class="accent-link">github.com/new <i class="fa-solid fa-arrow-up-right-from-square"></i></a> and create a new repository with the <strong>exact same name</strong> as your GitHub username.</p>
+                  <div class="visual-help">
+                    <i class="fa-solid fa-circle-info"></i> If your username is <strong class="user-highlight" id="guide-username-example">yourusername</strong>, you must name the repository <strong class="user-highlight" id="guide-username-example-2">yourusername</strong>. It will display a special box confirming that it is a "special repository".
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <h4>Set Repository Visibility to Public & Add README</h4>
+                  <p>Ensure the repository settings are configured correctly:</p>
+                  <ul>
+                    <li>Keep it set to <strong>Public</strong> (so it is visible on your profile).</li>
+                    <li>Check the checkbox <strong>"Add a README file"</strong>.</li>
+                    <li>Click the green <strong>"Create repository"</strong> button at the bottom.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                  <h4>Edit your README.md</h4>
+                  <p>Open the new repository, click the **pencil icon (Edit)** in the top right of the README file view. Delete everything inside it.</p>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                  <h4>Paste the Code & Commit</h4>
+                  <p>Go to the <strong>"Export README.md"</strong> tab in this designer, click <strong>"Copy to Clipboard"</strong>, paste it into GitHub's online editor, and click the green <strong>"Commit changes..."</strong> button on GitHub to save.</p>
+                  <p class="success-alert"><i class="fa-solid fa-circle-check"></i> <strong>Boom!</strong> Refresh your GitHub profile page, and your profile is instantly transformed!</p>
+                </div>
+              </div>
+              <div class="timeline-step" id="guide-step-actions" style="display: none;">
+                <div class="step-num" style="border-color: var(--accent-purple); box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);">5</div>
+                <div class="step-content">
+                  <h4>Configure GitHub Actions</h4>
+                  <p>You enabled features that require GitHub Actions to run automatically! To finish setup:</p>
+                  <ul id="guide-action-list">
+                    <!-- Dynamic Action instructions injected here -->
+                  </ul>
+                  <p class="success-alert"><i class="fa-solid fa-circle-check"></i> That's it! GitHub Actions will now automatically update your README in the background.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Workflow Files -->
+          <div class="tab-pane" id="tab-workflows">
+            <div class="code-header">
+              <h3>GitHub Actions (.yml)</h3>
+              <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem;">Copy these files into your repository's <code>.github/workflows/</code> directory.</p>
+            </div>
+            <div id="workflows-container" style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <!-- Dynamically injected workflows go here -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-bar">
+      <p>&copy; 2026 GitTransform Engine. Created for beautiful developer profiles.</p>
+    </footer>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="copy-toast">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span class="toast-message">Copied successfully!</span>
+  </div>
+
+  <!-- Javascript -->
+  <script src="app.js?v=3"></script>
+</body>
+</html>
